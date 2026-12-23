@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Bridal — Women's Bridal Clothing Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header (Amazon-style) -->
+  <header class="site-header">
+    <div class="header-main">
+      <a href="#" class="logo" id="logoLink" aria-label="Aurelia Bridal Home">
+        <span class="logo-mark">Aurelia</span>
+        <span class="logo-sub">Bridal</span>
+      </a>
+
+      <div class="location-pill">
+        <span class="loc-icon">📍</span>
+        <div>
+          <span class="loc-label">Deliver to</span>
+          <strong class="loc-value">Your Location</strong>
+        </div>
+      </div>
+
+      <form class="search-bar" id="searchForm" role="search">
+        <select id="categorySelect" aria-label="Select category">
+          <option value="All">All</option>
+          <option value="Wedding Gowns">Wedding Gowns</option>
+          <option value="Bridal Lehengas">Bridal Lehengas</option>
+          <option value="Sarees">Sarees</option>
+          <option value="Reception Dresses">Reception Dresses</option>
+          <option value="Veils & Accessories">Veils & Accessories</option>
+          <option value="Bridal Shoes">Bridal Shoes</option>
+        </select>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search wedding gowns, bridal lehengas, silk sarees, veils..."
+          autocomplete="off"
+        />
+        <button type="submit" aria-label="Search">🔍</button>
+      </form>
+
+      <div class="header-actions">
+        <button class="header-btn" id="wishlistBtn" type="button">
+          <span class="btn-small">Saved</span>
+          <span class="btn-bold">Wishlist (<span id="wishlistCount">0</span>)</span>
+        </button>
+
+        <button class="header-btn cart-btn" id="cartBtn" type="button" aria-label="Open shopping cart">
+          <span class="cart-icon-wrap">
+            🛒
+            <span class="cart-badge" id="cartCount">0</span>
+          </span>
+          <span class="btn-bold">Cart</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="sub-nav" aria-label="Bridal categories">
+      <button class="nav-chip active" data-category="All">All Bridal</button>
+      <button class="nav-chip" data-category="Wedding Gowns">Wedding Gowns</button>
+      <button class="nav-chip" data-category="Bridal Lehengas">Bridal Lehengas</button>
+      <button class="nav-chip" data-category="Sarees">Sarees</button>
+      <button class="nav-chip" data-category="Reception Dresses">Reception Dresses</button>
+      <button class="nav-chip" data-category="Veils & Accessories">Veils & Accessories</button>
+      <button class="nav-chip" data-category="Bridal Shoes">Bridal Shoes</button>
+      <span class="nav-deal">✨ Free Bridal Alterations on Orders $299+</span>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-kicker">The 2026 Bridal Collection</p>
+      <h1>Every Silhouette for Your Unforgettable Day</h1>
+      <p class="hero-sub">
+        Shop couture wedding gowns, handcrafted bridal lehengas, heirloom sarees, and finishing touches with fast insured delivery.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#catalog" class="btn-primary">Shop Bridal Deals</a>
+        <button class="btn-secondary" id="heroGownsBtn" type="button">Explore Gowns</button>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hero-mini-card">
+        <span>Up to 35% off</span>
+        <strong>Lace &amp; Satin Gowns</strong>
+      </div>
+      <div class="hero-mini-card">
+        <span>Handwoven</span>
+        <strong>Royal Lehengas</strong>
+      </div>
+      <div class="hero-mini-card">
+        <span>Same-week ship</span>
+        <strong>Veils &amp; Jewelry</strong>
+      </div>
+      <div class="hero-mini-card">
+        <span>Top Rated</span>
+        <strong>Reception Looks</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Marketplace Layout -->
+  <main class="main-layout" id="catalog">
+    <!-- Filter Sidebar -->
+    <aside class="filters-panel" aria-label="Product filters">
+      <div class="filter-head">
+        <h2>Filters</h2>
+        <button id="clearFiltersBtn" class="link-btn" type="button">Clear all</button>
+      </div>
+
+      <div class="filter-group">
+        <h3>Category</h3>
+        <div id="sidebarCategories" class="filter-list"></div>
+      </div>
+
+      <div class="filter-group">
+        <h3>Price Range</h3>
+        <label class="radio-row"><input type="radio" name="price" value="all" checked /> All Prices</label>
+        <label class="radio-row"><input type="radio" name="price" value="0-199" /> Under $200</label>
+        <label class="radio-row"><input type="radio" name="price" value="200-499" /> $200 – $499</label>
+        <label class="radio-row"><input type="radio" name="price" value="500-999" /> $500 – $999</label>
+        <label class="radio-row"><input type="radio" name="price" value="1000-99999" /> $1,000 &amp; Above</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Customer Rating</h3>
+        <label class="radio-row"><input type="radio" name="rating" value="0" checked /> All Ratings</label>
+        <label class="radio-row"><input type="radio" name="rating" value="4.5" /> 4.5★ &amp; up</label>
+        <label class="radio-row"><input type="radio" name="rating" value="4" /> 4.0★ &amp; up</label>
+      </div>
+
+      <div class="filter-group">
+        <h3>Availability</h3>
+        <label class="check-row">
+          <input type="checkbox" id="primeOnlyCheck" />
+          <span>Bridal Express Delivery</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="wishlistOnlyCheck" />
+          <span>Wishlist items only</span>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Product Results -->
+    <section class="results-section">
+      <div class="results-toolbar">
+        <p id="resultsCount" class="results-count">Showing 0 bridal styles</p>
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Avg. Customer Review</option>
+            <option value="discount-desc">Biggest Discount</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No matching bridal outfits found</h3>
+        <p>Try adjusting your search or clearing the active filters.</p>
+        <button id="emptyResetBtn" class="btn-primary" type="button">Show All Bridalwear</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close product details">✕</button>
+      <div class="modal-grid">
+        <div class="modal-visual" id="modalVisual"></div>
+        <div class="modal-info">
+          <p class="modal-category" id="modalCategory"></p>
+          <h2 id="modalTitle"></h2>
+          <div class="rating-row" id="modalRating"></div>
+          <div class="modal-price-row">
+            <span class="price-current" id="modalPrice"></span>
+            <span class="price-old" id="modalOldPrice"></span>
+            <span class="discount-pill" id="modalDiscount"></span>
+          </div>
+          <p class="modal-desc" id="modalDesc"></p>
+          <div class="size-block">
+            <span class="size-label">Select Size:</span>
+            <div class="size-options" id="modalSizes"></div>
+          </div>
+          <p class="delivery-note" id="modalDelivery"></p>
+          <div class="modal-actions">
+            <button class="btn-primary" id="modalAddToCart" type="button">Add to Cart</button>
+            <button class="btn-secondary" id="modalWishlistBtn" type="button">♡ Save to Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop hidden" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <aside class="drawer-panel">
+      <div class="drawer-header">
+        <h2>Your Bridal Bag</h2>
+        <button class="close-btn" id="closeCartBtn" type="button" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cartItems" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="subtotal-row">
+          <span>Subtotal (<span id="cartItemTotal">0</span> items)</span>
+          <strong id="cartSubtotal">$0.00</strong>
+        </div>
+        <p class="free-ship-note">Eligible for FREE insured bridal shipping.</p>
+        <button class="btn-primary full-width" id="checkoutBtn" type="button">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-top" id="backToTop">Back to top</div>
+    <div class="footer-links">
+      <div>
+        <h4>Shop Bridal</h4>
+        <a href="#catalog">Wedding Gowns</a>
+        <a href="#catalog">Bridal Lehengas</a>
+        <a href="#catalog">Silk Sarees</a>
+        <a href="#catalog">Reception Dresses</a>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <a href="#catalog">Size &amp; Fit Guide</a>
+        <a href="#catalog">Custom Alterations</a>
+        <a href="#catalog">Returns &amp; Exchanges</a>
+        <a href="#catalog">Order Tracking</a>
+      </div>
+      <div>
+        <h4>About Aurelia</h4>
+        <a href="#catalog">Independent Designers</a>
+        <a href="#catalog">Sustainability Promise</a>
+        <a href="#catalog">Bridal Styling Concierge</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Aurelia Bridal Marketplace. Demo storefront built with HTML, CSS, and JavaScript.</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
