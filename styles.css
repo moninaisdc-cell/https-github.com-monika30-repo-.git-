@@ -1,18 +1,18 @@
 :root {
-  --bg: #f6f3f1;
+  --bg: #fff5f8;
   --surface: #ffffff;
-  --header-bg: #231820;
-  --header-sub: #382632;
-  --accent: #c58b67;
-  --accent-dark: #a66d4b;
-  --plum: #6d2e46;
-  --text: #1f1b1d;
-  --muted: #665d61;
-  --border: #e4dcde;
+  --header-bg: #c2185b;
+  --header-sub: #d81b60;
+  --accent: #f8bbd0;
+  --accent-dark: #f48fb1;
+  --plum: #c2185b;
+  --text: #2a1d22;
+  --muted: #6e5a63;
+  --border: #f3d6e1;
   --star: #d99126;
   --danger: #b42318;
   --radius: 10px;
-  --shadow: 0 6px 20px rgba(31, 27, 29, 0.08);
+  --shadow: 0 6px 20px rgba(194, 24, 91, 0.1);
 }
 
 * {
@@ -25,6 +25,7 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
   background: var(--bg);
   color: var(--text);
+  font-size: 15px;
   line-height: 1.5;
 }
 
@@ -245,35 +246,36 @@ select {
 .hero {
   max-width: 1400px;
   margin: 18px auto 0;
-  padding: 36px 32px;
+  padding: 32px 28px;
   border-radius: 14px;
-  background: linear-gradient(125deg, #4b2434 0%, #7d3e53 52%, #b97d60 100%);
+  background: linear-gradient(125deg, #ad1457 0%, #e91e63 52%, #f48fb1 100%);
   color: #fff;
   display: grid;
   grid-template-columns: 1.35fr 1fr;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
 }
 
 .hero-kicker {
   text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 0.75rem;
-  color: #f7dfd0;
-  margin-bottom: 8px;
+  letter-spacing: 1.8px;
+  font-size: 0.78rem;
+  color: #ffe4ee;
+  margin-bottom: 6px;
 }
 
 .hero h1 {
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(1.8rem, 3vw, 2.7rem);
-  line-height: 1.15;
-  margin-bottom: 12px;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1.18;
+  margin-bottom: 10px;
 }
 
 .hero-sub {
-  color: #f3e8ec;
-  max-width: 540px;
-  margin-bottom: 20px;
+  color: #fff0f5;
+  font-size: 0.96rem;
+  max-width: 520px;
+  margin-bottom: 18px;
 }
 
 .hero-cta-row {
